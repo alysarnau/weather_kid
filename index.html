@@ -91,7 +91,7 @@
   .hair-accent { stroke: var(--hair-accent); }
   .blush { fill: var(--blush); }
   .eye-white { display: none; }
-  .eye-core, .boy-only { display: none; }
+  .eye-core, .boy-only, .bob-only { display: none; }
   .pupil { fill: var(--eye, #2B2A33); }
 
   /* ?variant=friend: brown skin, curly black hair */
@@ -120,6 +120,14 @@
     --c-C28BA8: #6E7F8D; --c-8F5F7D: #4F5D69;                       /* snow boots: slate */
     --c-8E6BB8: #35557A; --c-8A7A96: #6B6B73;
   }
+  /* ?variant=blonde: fair skin, straight dark-blond bob with curly bangs, just above the shoulders. Keeps the default girl's wardrobe. */
+  body[data-variant="blonde"] {
+    --skin: #F8D9C2; --skin-shade: #EBC0A4;
+    --hair: #C9A05E; --hair-accent: #A47C3F;
+  }
+  body[data-variant="blonde"] .bob-only { display: block; }
+  body[data-variant="blonde"] .curly, body[data-variant="blonde"] .lashes { display: none; }
+
   body[data-variant="boy"] .boy-only { display: block; }
   body[data-variant="boy"] .curly, body[data-variant="boy"] .lashes, body[data-variant="boy"] .tee-heart { display: none; }
   body[data-variant="boy"] .eye-white { display: block; }
@@ -316,6 +324,11 @@
       <circle cx="196" cy="146" r="12"/>
     </g>
 
+    <!-- BOB HAIR, back (straight, ends just above the shoulders) -->
+    <g class="bob-only hair">
+      <path d="M106 112 Q102 66 150 64 Q198 66 194 112 L198 158 Q150 160 102 158 Z"/>
+    </g>
+
     <!-- BOY EARS (behind head) -->
     <g class="boy-only"><circle class="skin" cx="110" cy="122" r="8"/><circle class="skin" cx="190" cy="122" r="8"/></g>
 
@@ -356,6 +369,29 @@
         <ellipse cx="186" cy="82" rx="10" ry="6" transform="rotate(25 186 82)"/>
       </g>
       <circle style="fill:var(--c-D96A97,#D96A97)" cx="178" cy="80" r="4.5"/>
+    </g>
+
+    <!-- BOB HAIR, front (curly bangs like the original, straight side locks) -->
+    <g class="bob-only">
+      <g class="hair">
+        <path d="M109 112 Q104 70 150 68 Q196 70 191 112 L190 100 Q150 98 110 100 Z"/>
+        <circle cx="124" cy="92" r="14"/>
+        <circle cx="176" cy="92" r="14"/>
+        <circle cx="137" cy="98" r="10"/>
+        <circle cx="163" cy="98" r="10"/>
+        <circle cx="150" cy="100" r="8"/>
+        <path d="M106 104 Q112 106 118 110 L119 158 L102 158 Z"/>
+        <path d="M194 104 Q188 106 182 110 L181 158 L198 158 Z"/>
+      </g>
+      <g class="hair-accent" fill="none" stroke-width="2.5" stroke-linecap="round">
+        <path d="M118 90 q5 -9 11 -1"/>
+        <path d="M133 96 q5 -8 10 0"/>
+        <path d="M146 98 q4 -7 8 0"/>
+        <path d="M158 96 q5 -8 10 0"/>
+        <path d="M171 90 q5 -9 11 -1"/>
+        <path d="M112 122 L111 152"/>
+        <path d="M188 122 L189 152"/>
+      </g>
     </g>
 
     <!-- BOY HAIR (short, tousled) -->
@@ -565,7 +601,7 @@ const status = document.getElementById("status");
    Optional extras: &feels= &wind= &hi= &lo= &pop= */
 const q = new URLSearchParams(location.search);
 const v = q.get("variant");
-if (v === "friend" || v === "boy") document.body.dataset.variant = v;
+if (["friend", "boy", "blonde"].includes(v)) document.body.dataset.variant = v;
 if (q.has("temp") || q.has("code")) {
   const t = parseFloat(q.get("temp") ?? "60");
   render({
